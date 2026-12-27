@@ -37,14 +37,12 @@ Kart görselleri 1500×1000 pikseldir ve şeffaf zeminde doğal gölge taşır. 
 
 | Dosya | Kaynak | Kullanım izni |
 |---|---|---|
-| `renault-clio-5` | Site sahibinin ilettiği fotoğraf | **Doğrulanmadı** |
-| `renault-megane-4-sedan`, `acilis-renault-megane-4-sedan` | Site sahibinin ilettiği fotoğraf | **Doğrulanmadı** |
-| `renault-taliant` | Site sahibinin ilettiği fotoğraf | **Doğrulanmadı** |
-| `fiat-egea-sedan` | Site sahibinin ilettiği fotoğraf | **Doğrulanmadı** |
-| `fiat-egea-cross` | Site sahibinin ilettiği fotoğraf | **Doğrulanmadı** |
+| `renault-clio-5` | Site sahibinin ilettiği fotoğraf | Site sahibi izni olduğunu bildirdi (27.12.2026) |
+| `renault-megane-4-sedan`, `acilis-renault-megane-4-sedan` | Site sahibinin ilettiği fotoğraf | Site sahibi izni olduğunu bildirdi (27.12.2026) |
+| `renault-taliant` | Site sahibinin ilettiği fotoğraf | Site sahibi izni olduğunu bildirdi (27.12.2026) |
+| `fiat-egea-sedan` | Site sahibinin ilettiği fotoğraf | Site sahibi izni olduğunu bildirdi (27.12.2026) |
+| `fiat-egea-cross` | Site sahibinin ilettiği fotoğraf | Site sahibi izni olduğunu bildirdi (27.12.2026) |
 | `porsche-cayenne-2012` | [Porsche Cayenne S (92A), Ekim 2011](https://commons.wikimedia.org/wiki/File:Porsche_Cayenne_S_(92A)_%E2%80%93_Frontansicht,_10._Oktober_2011,_W%C3%BClfrath.jpg), M 93 | CC BY-SA 3.0 DE, ticari kullanıma açık |
-
-Site sahibinin ilettiği Renault ve Fiat fotoğrafları üretici tanıtım görsellerine benziyor. Ticari kullanım izni alınmalı veya görseller değiştirilmelidir.
 
 Cayenne fotoğrafının lisansı, fotoğrafçının ve lisansın **sitede** belirtilmesini ister. Bu yüzden Araçlarımız sayfasının altındaki “Fotoğraf kaynakları” bölümünü silmeyin. Bilgi `src/data/araclar.ts` içindeki `fotografKaynaklari` listesinden gelir. Fotoğraf 2012 ile aynı kasadaki (958/92A, makyaj öncesi) bir S modelidir.
 
@@ -68,7 +66,3 @@ Site Cloudflare Workers üzerinde ücretsiz adreste yayınlanır: <https://mutlu
 - Özel alan adı alınırsa `astro.config.mjs` içindeki `site` değerini değiştirin. Site haritası, paylaşım bağlantıları ve kanonik adresler buradan gelir.
 - Siteyi arama motorlarına kapatmak için `src/data/firma.ts` içinde `yayinda: false` yapın.
 - `public/paylasim.jpg`, bağlantı paylaşıldığında görünen 1200×630 görseldir. Mégane fotoğrafı değişirse bunu da yenileyin.
-
-## Açık konu
-
-- [ ] Renault ve Fiat fotoğraflarının ticari kullanım iznini alın veya fotoğrafları değiştirin
