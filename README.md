@@ -44,7 +44,7 @@ Kart görselleri 1500×1000 pikseldir ve şeffaf zeminde doğal gölge taşır. 
 | `fiat-egea-cross` | Site sahibinin ilettiği fotoğraf | **Doğrulanmadı** |
 | `porsche-cayenne-2012` | [Porsche Cayenne S (92A), Ekim 2011](https://commons.wikimedia.org/wiki/File:Porsche_Cayenne_S_(92A)_%E2%80%93_Frontansicht,_10._Oktober_2011,_W%C3%BClfrath.jpg), M 93 | CC BY-SA 3.0 DE, ticari kullanıma açık |
 
-Site sahibinin ilettiği Renault ve Fiat fotoğrafları üretici tanıtım görsellerine benziyor. Yayından önce ticari kullanım izni alınmalı veya görseller değiştirilmelidir.
+Site sahibinin ilettiği Renault ve Fiat fotoğrafları üretici tanıtım görsellerine benziyor. Ticari kullanım izni alınmalı veya görseller değiştirilmelidir.
 
 Cayenne fotoğrafının lisansı, fotoğrafçının ve lisansın **sitede** belirtilmesini ister. Bu yüzden Araçlarımız sayfasının altındaki “Fotoğraf kaynakları” bölümünü silmeyin. Bilgi `src/data/araclar.ts` içindeki `fotografKaynaklari` listesinden gelir. Fotoğraf 2012 ile aynı kasadaki (958/92A, makyaj öncesi) bir S modelidir.
 
@@ -57,8 +57,18 @@ Yapılan değişiklikler: arka plan kaldırıldı, tescil plakaları boşaltıld
 - “MUTLU” harfleri bu proje için dik ve büyük harfle çizildi. “RENT A CAR” satırı Archivo’dan uyarlandı.
 - Yazı tipi: [Archivo](https://github.com/Omnibus-Type/Archivo), SIL Open Font License 1.1, ticari kullanıma açık. `public/fonts/` içindeki dosyalar Türkçe karakterleri içerecek şekilde küçültüldü. Lisans metni `public/fonts/OFL.txt`.
 
-## Yayından önce
+## Yayın
+
+Site Cloudflare Workers üzerinde ücretsiz adreste yayınlanır: <https://mutlu-rent-a-car.omerkaradagbm.workers.dev/>
+
+- `main` dalına giren her değişiklik Cloudflare tarafından derlenip canlıya alınır (`npm run build`, ardından `npx wrangler deploy`).
+- Diğer dallar için `npx wrangler preview` ile ayrı bir önizleme adresi oluşur. Önizlemeler arama motorlarına kapalıdır.
+- Cloudflare ayarları `wrangler.jsonc`, güvenlik ve önbellek başlıkları `public/_headers` dosyasındadır.
+- `npx wrangler dev` siteyi derlemeden sonra Cloudflare’deki davranışıyla yerelde açar.
+- Özel alan adı alınırsa `astro.config.mjs` içindeki `site` değerini değiştirin. Site haritası, paylaşım bağlantıları ve kanonik adresler buradan gelir.
+- Siteyi arama motorlarına kapatmak için `src/data/firma.ts` içinde `yayinda: false` yapın.
+- `public/paylasim.jpg`, bağlantı paylaşıldığında görünen 1200×630 görseldir. Mégane fotoğrafı değişirse bunu da yenileyin.
+
+## Açık konu
 
 - [ ] Renault ve Fiat fotoğraflarının ticari kullanım iznini alın veya fotoğrafları değiştirin
-- [ ] Alan adı belli olunca `astro.config.mjs` dosyasına `site` değerini yazın
-- [ ] `src/data/firma.ts` içinde `yayinda: true` yapın. `false` iken tüm sayfalar `noindex` taşır.

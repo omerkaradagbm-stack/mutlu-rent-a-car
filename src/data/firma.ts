@@ -8,7 +8,7 @@ export const firma = {
   ad: 'Mutlu Rent A Car',
 
   // false iken bütün sayfalar arama motorlarına kapalıdır (noindex).
-  yayinda: false,
+  yayinda: true,
 
   adres: {
     sokak: 'Bahçelievler Mahallesi, Tunçdal Yüzatlı Sokak No: 29',

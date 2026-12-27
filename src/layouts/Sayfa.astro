@@ -3,13 +3,19 @@ import '../styles/genel.css';
 import Logo from '../components/Logo.astro';
 import { firma } from '../data/firma';
 import { genelWhatsapp } from '../lib/arac';
+import { aramayaAcik } from '../lib/yayin';
 
 interface Props {
   baslik: string;
   aciklama: string;
+  /** Arama sonuçlarında çıkmaması gereken sayfalar (404) için. */
+  dizinDisi?: boolean;
 }
 
-const { baslik, aciklama } = Astro.props;
+const { baslik, aciklama, dizinDisi = false } = Astro.props;
+const dizinde = aramayaAcik && !dizinDisi;
+const adresi = new URL(Astro.url.pathname, Astro.site).href;
+const paylasimGorseli = new URL('/paylasim.jpg', Astro.site).href;
 const { adres, telefon, instagram, harita } = firma;
 
 const menu = [
@@ -23,6 +29,8 @@ const isletme = {
   '@context': 'https://schema.org',
   '@type': 'AutoRental',
   name: firma.ad,
+  url: new URL('/', Astro.site).href,
+  image: paylasimGorseli,
   telephone: telefon.uluslararasi,
   address: {
     '@type': 'PostalAddress',
@@ -45,12 +53,18 @@ const isletme = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{baslik}</title>
     <meta name="description" content={aciklama} />
-    {!firma.yayinda && <meta name="robots" content="noindex, nofollow" />}
+    {dizinde ? <link rel="canonical" href={adresi} /> : <meta name="robots" content="noindex" />}
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="tr_TR" />
     <meta property="og:site_name" content={firma.ad} />
     <meta property="og:title" content={baslik} />
     <meta property="og:description" content={aciklama} />
+    <meta property="og:url" content={adresi} />
+    <meta property="og:image" content={paylasimGorseli} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Mutlu Rent A Car, İstanbul’da araç kiralama" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#ffffff" />
     <link rel="icon" href="data:," />
     <link rel="preload" href="/fonts/archivo-baslik-latin.woff2" as="font" type="font/woff2" crossorigin />

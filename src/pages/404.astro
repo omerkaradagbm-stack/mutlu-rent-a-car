@@ -1,0 +1,27 @@
+---
+import Sayfa from '../layouts/Sayfa.astro';
+---
+
+<Sayfa
+  baslik="Sayfa bulunamadı | Mutlu Rent A Car"
+  aciklama="Aradığınız sayfa yok. Araçlarımıza bakabilir veya bize WhatsApp’tan yazabilirsiniz."
+  dizinDisi
+>
+  <div class="kap sayfa">
+    <h1>Bu sayfa yok</h1>
+    <p>Bağlantı değişmiş veya yanlış yazılmış olabilir. Araçlara bakarak devam edebilirsiniz.</p>
+    <a class="dugme dugme-turuncu" href="/araclarimiz/">Araçları incele</a>
+  </div>
+</Sayfa>
+
+<style>
+  .sayfa {
+    padding-block: clamp(2.5rem, 2rem + 2vw, 4rem) clamp(3.5rem, 2.5rem + 4vw, 6rem);
+  }
+
+  p {
+    margin-block: 1rem 1.75rem;
+    max-width: 52ch;
+    font-size: 1.125rem;
+  }
+</style>
