@@ -16,14 +16,12 @@
   font-family: 'Archivo Baslik';
   src: url('/fonts/archivo-baslik-latin.woff2') format('woff2');
   font-weight: 800;
-  font-style: italic;
   font-display: swap;
 }
 @font-face {
   font-family: 'Archivo Baslik';
   src: url('/fonts/archivo-baslik-latin-ext.woff2') format('woff2');
   font-weight: 800;
-  font-style: italic;
   font-display: swap;
   unicode-range: U+011E-011F, U+0130, U+015E-015F;
 }
@@ -82,7 +80,6 @@ p {
 h1,
 h2 {
   font-family: var(--baslik);
-  font-style: italic;
   font-weight: 800;
   line-height: 1.05;
   letter-spacing: -0.02em;
