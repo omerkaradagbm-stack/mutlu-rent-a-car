@@ -1,0 +1,111 @@
+---
+import { firma } from '../data/firma';
+import Sayfa from '../layouts/Sayfa.astro';
+import { genelWhatsapp } from '../lib/arac';
+
+const { adres, telefon, instagram, harita } = firma;
+---
+
+<Sayfa
+  baslik="İletişim ve yol tarifi | Mutlu Rent A Car"
+  aciklama={`Mutlu Rent A Car ofisi ${adres.ilce}’de. Telefon ve WhatsApp: ${telefon.gorunen}. Adres, harita ve yol tarifi.`}
+>
+  <div class="kap sayfa">
+    <h1>İletişim</h1>
+
+    <div class="izgara">
+      <section aria-labelledby="yaz">
+        <h2 id="yaz">Yazın veya arayın</h2>
+        <p class="telefon"><a href={`tel:${telefon.uluslararasi}`}>{telefon.gorunen}</a></p>
+        <p>Telefon ve WhatsApp için aynı numarayı kullanabilirsiniz.</p>
+        <div class="eylemler">
+          <a class="dugme dugme-turuncu" href={genelWhatsapp}>WhatsApp’tan yaz</a>
+          <a class="dugme dugme-cizgi" href={`tel:${telefon.uluslararasi}`}>Telefonla ara</a>
+        </div>
+        <p class="instagram">
+          <a href={instagram.adres}>Instagram’da {instagram.kullanici}</a>
+        </p>
+      </section>
+
+      <section class="ofis" aria-labelledby="ofis">
+        <h2 id="ofis">Ofise gelin</h2>
+        <address>
+          {adres.sokak}<br />
+          {`${adres.postaKodu} ${adres.ilce}/${adres.il}`}
+        </address>
+        <div class="eylemler">
+          <a class="dugme dugme-siyah" href={harita.yolTarifi}>Yol tarifi al</a>
+          <a class="dugme dugme-cizgi" href={harita.ac}>Google Haritalar’da aç</a>
+        </div>
+      </section>
+    </div>
+  </div>
+</Sayfa>
+
+<style>
+  .sayfa {
+    padding-block: clamp(2.5rem, 2rem + 2vw, 4rem) clamp(3.5rem, 2.5rem + 4vw, 6rem);
+  }
+
+  .izgara {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+
+  .ofis {
+    background: var(--gri);
+    padding: clamp(1.5rem, 1rem + 2.5vw, 3rem);
+  }
+
+  h2 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .telefon {
+    font: italic 800 clamp(1.875rem, 1.2rem + 2.6vw, 3.25rem) / 1.2 var(--baslik);
+    letter-spacing: -0.02em;
+    margin-bottom: 0.75rem;
+  }
+
+  .telefon a {
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .telefon a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+  }
+
+  address {
+    font-style: normal;
+    font-size: 1.1875rem;
+  }
+
+  .eylemler {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+  }
+
+  .instagram {
+    margin-top: 1.5rem;
+    font-weight: 700;
+  }
+
+  .instagram a {
+    display: inline-block;
+    padding-block: 0.5rem;
+  }
+
+  @media (min-width: 64rem) {
+    .izgara {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 3rem;
+      align-items: start;
+    }
+  }
+</style>
