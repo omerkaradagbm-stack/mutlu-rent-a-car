@@ -1,0 +1,333 @@
+---
+import '../styles/genel.css';
+import Logo from '../components/Logo.astro';
+import { firma } from '../data/firma';
+import { genelWhatsapp } from '../lib/arac';
+import { aramayaAcik } from '../lib/yayin';
+
+interface Props {
+  baslik: string;
+  aciklama: string;
+  /** Arama sonuçlarında çıkmaması gereken sayfalar (404) için. */
+  dizinDisi?: boolean;
+}
+
+const { baslik, aciklama, dizinDisi = false } = Astro.props;
+const dizinde = aramayaAcik && !dizinDisi;
+const adresi = new URL(Astro.url.pathname, Astro.site).href;
+const paylasimGorseli = new URL('/paylasim.jpg', Astro.site).href;
+const { adres, telefon, instagram, harita } = firma;
+
+const menu = [
+  { ad: 'Ana Sayfa', yol: '/' },
+  { ad: 'Araçlarımız', yol: '/araclarimiz/' },
+  { ad: 'Hakkımızda', yol: '/hakkimizda/' },
+  { ad: 'İletişim', yol: '/iletisim/' },
+];
+
+const isletme = {
+  '@context': 'https://schema.org',
+  '@type': 'AutoRental',
+  name: firma.ad,
+  url: new URL('/', Astro.site).href,
+  image: paylasimGorseli,
+  telephone: telefon.uluslararasi,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: adres.sokak,
+    postalCode: adres.postaKodu,
+    addressLocality: adres.ilce,
+    addressRegion: adres.il,
+    addressCountry: 'TR',
+  },
+  areaServed: { '@type': 'City', name: 'İstanbul' },
+  hasMap: harita.ac,
+  sameAs: [instagram.adres],
+};
+---
+
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{baslik}</title>
+    <meta name="description" content={aciklama} />
+    {dizinde ? <link rel="canonical" href={adresi} /> : <meta name="robots" content="noindex" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="tr_TR" />
+    <meta property="og:site_name" content={firma.ad} />
+    <meta property="og:title" content={baslik} />
+    <meta property="og:description" content={aciklama} />
+    <meta property="og:url" content={adresi} />
+    <meta property="og:image" content={paylasimGorseli} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Mutlu Rent A Car, İstanbul’da araç kiralama" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href="data:," />
+    <link rel="preload" href="/fonts/archivo-baslik-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/archivo-metin-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(isletme)} />
+  </head>
+  <body>
+    <a class="atla" href="#icerik">İçeriğe geç</a>
+
+    <header class="ust">
+      <div class="ust-ic kap">
+        <a class="logo" href="/" aria-label={`${firma.ad}, ana sayfa`}><Logo /></a>
+
+        <nav aria-label="Ana menü">
+          <button class="menu-dugme" type="button" popovertarget="menu" aria-controls="menu">
+            Menü
+          </button>
+          <ul id="menu" class="menu" popover="auto">
+            {
+              menu.map(({ ad, yol }) => (
+                <li>
+                  <a href={yol} aria-current={Astro.url.pathname === yol ? 'page' : undefined}>
+                    {ad}
+                  </a>
+                </li>
+              ))
+            }
+            <li class="menu-telefon">
+              <a href={`tel:${telefon.uluslararasi}`}>{telefon.gorunen}</a>
+            </li>
+          </ul>
+        </nav>
+
+        <a class="kisayol" href={genelWhatsapp} aria-label="WhatsApp’tan yaz">WhatsApp</a>
+      </div>
+    </header>
+
+    <main id="icerik" tabindex="-1">
+      <slot />
+    </main>
+
+    <footer class="alt">
+      <div class="kap alt-ic">
+        <div class="alt-logo"><Logo /></div>
+        <address>
+          {adres.sokak}<br />
+          {`${adres.postaKodu} ${adres.ilce}/${adres.il}`}
+        </address>
+        <ul>
+          <li><a href={`tel:${telefon.uluslararasi}`}>{telefon.gorunen}</a></li>
+          <li><a href={genelWhatsapp}>WhatsApp’tan yaz</a></li>
+          <li><a href={instagram.adres}>Instagram {instagram.kullanici}</a></li>
+        </ul>
+        <ul>
+          <li><a href={harita.ac}>Google Haritalar’da aç</a></li>
+          <li><a href={harita.yolTarifi}>Yol tarifi al</a></li>
+          <li><a href="/araclarimiz/#fotograf-kaynaklari">Fotoğraf kaynakları</a></li>
+        </ul>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .atla {
+    position: absolute;
+    left: 1rem;
+    top: -10rem;
+    z-index: 2;
+    padding: 0.75rem 1rem;
+    background: var(--siyah);
+    color: var(--beyaz);
+  }
+
+  .atla:focus {
+    top: 0.75rem;
+  }
+
+  main:focus {
+    outline: none;
+  }
+
+  /* WhatsApp kısayolu yapışkan üst menüde durur, böylece içeriğin üstünü örtmez. */
+  .ust {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: var(--beyaz);
+    border-bottom: 1px solid var(--cizgi);
+  }
+
+  .ust-ic {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: var(--ust-yukseklik);
+  }
+
+  .logo {
+    margin-right: auto;
+    display: block;
+  }
+
+  .logo :global(svg) {
+    display: block;
+    height: 2.25rem;
+    width: auto;
+  }
+
+  .menu-dugme,
+  .kisayol {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 0.875rem;
+    font: 700 1rem/1 var(--metin);
+    text-decoration: none;
+  }
+
+  .menu-dugme {
+    background: var(--beyaz);
+    color: var(--siyah);
+    border: 2px solid var(--siyah);
+    cursor: pointer;
+  }
+
+  .kisayol {
+    background: var(--siyah);
+    color: var(--beyaz);
+  }
+
+  .kisayol:hover {
+    background: var(--siyah-acik);
+  }
+
+  .menu {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .menu a {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .menu a[aria-current] {
+    background: var(--turuncu);
+    font-weight: 700;
+  }
+
+  @media (max-width: 63.99rem) {
+    .menu {
+      position: fixed;
+      inset: var(--ust-yukseklik) 0 auto 0;
+      width: 100%;
+      max-width: none;
+      max-height: calc(100dvh - var(--ust-yukseklik));
+      overflow: auto;
+      border: 0;
+      border-bottom: 2px solid var(--siyah);
+      background: var(--beyaz);
+      color: var(--siyah);
+    }
+
+    .menu::backdrop {
+      background: rgb(0 0 0 / 0.5);
+      top: var(--ust-yukseklik);
+    }
+
+    .menu a {
+      min-height: 3.5rem;
+      padding: 0 var(--kenar);
+      font-size: 1.25rem;
+      border-top: 1px solid var(--cizgi);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .logo :global(svg) {
+      height: 2.625rem;
+    }
+
+    .menu-dugme {
+      display: none;
+    }
+
+    .menu {
+      position: static;
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      width: auto;
+      border: 0;
+      overflow: visible;
+      background: none;
+      color: inherit;
+    }
+
+    .menu a {
+      min-height: 2.75rem;
+      padding: 0 0.875rem;
+    }
+
+    .menu a:hover:not([aria-current]) {
+      background: var(--gri);
+    }
+
+    .menu-telefon a {
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  .alt {
+    background: var(--siyah);
+    color: var(--beyaz);
+    --odak: var(--beyaz);
+  }
+
+  .alt-ic {
+    display: grid;
+    gap: 2rem;
+    padding-block: 3.5rem;
+  }
+
+  .alt-logo :global(svg) {
+    display: block;
+    width: 9.5rem;
+    height: auto;
+  }
+
+  .alt address {
+    font-style: normal;
+    max-width: 32ch;
+  }
+
+  .alt ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .alt li a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+
+  @media (min-width: 64rem) {
+    .alt-ic {
+      grid-template-columns: 1.2fr 1.4fr 1fr 1fr;
+    }
+
+    .alt li a {
+      min-height: 2rem;
+    }
+
+    .alt li:first-child a {
+      min-height: 1.6rem;
+      align-items: flex-start;
+    }
+  }
+</style>

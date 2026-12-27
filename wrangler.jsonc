@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "mutlu-rent-a-car",
+  "compatibility_date": "2026-12-27",
+  "workers_dev": true,
+  "preview_urls": true,
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  // Ana dal dışındaki dallar için otomatik önizleme
+  "previews": {}
+}

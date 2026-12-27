@@ -1,0 +1,63 @@
+---
+import { firma } from '../data/firma';
+import { genelWhatsapp } from '../lib/arac';
+
+const { adres, telefon, harita } = firma;
+---
+
+<section class="serit" aria-labelledby="serit-baslik">
+  <div class="kap serit-ic">
+    <div>
+      <h2 id="serit-baslik">Nereye getirelim?</h2>
+      <p>
+        Aracı ve İstanbul’daki teslimat adresinizi yazın. Ofisten almak isterseniz adresimiz{' '}
+        {adres.sokak}.
+      </p>
+    </div>
+    <div class="eylemler">
+      <a class="dugme dugme-siyah" href={genelWhatsapp}>WhatsApp’tan yaz</a>
+      <a class="dugme dugme-cizgi" href={`tel:${telefon.uluslararasi}`}>{telefon.gorunen}</a>
+      <a class="yol" href={harita.yolTarifi}>Yol tarifi al</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .serit {
+    background: var(--gri);
+  }
+
+  .serit-ic {
+    display: grid;
+    gap: 2rem;
+    padding-block: clamp(3rem, 2rem + 4vw, 5rem);
+  }
+
+  p {
+    margin-top: 1rem;
+    max-width: 58ch;
+  }
+
+  .eylemler {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .yol {
+    display: inline-flex;
+    align-items: center;
+    min-height: 3rem;
+    padding-inline: 0.5rem;
+    font-weight: 700;
+  }
+
+  @media (min-width: 64rem) {
+    .serit-ic {
+      grid-template-columns: 1fr auto;
+      align-items: end;
+      gap: 4rem;
+    }
+  }
+</style>

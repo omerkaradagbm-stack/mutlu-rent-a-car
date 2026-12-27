@@ -1,0 +1,176 @@
+---
+import { Picture } from 'astro:assets';
+import AracKarti from '../components/AracKarti.astro';
+import IletisimSeridi from '../components/IletisimSeridi.astro';
+import { araclar, oneCikanlar } from '../data/araclar';
+import Sayfa from '../layouts/Sayfa.astro';
+import { genelWhatsapp } from '../lib/arac';
+import { gorselBul } from '../lib/gorseller';
+
+const acilis = gorselBul('acilis-renault-megane-4-sedan');
+const secilenler = oneCikanlar.map((id) => {
+  const arac = araclar.find((a) => a.id === id);
+  if (!arac) throw new Error(`Ana sayfa için araç kaydı bulunamadı: ${id}`);
+  return arac;
+});
+---
+
+<Sayfa
+  baslik="İstanbul’da araç kiralama | Mutlu Rent A Car"
+  aciklama="Aracınızı seçin, İstanbul’un dilediğiniz noktasına getirelim veya Bahçelievler’deki ofisimizden teslim alın. Bilgi için WhatsApp’tan yazın."
+>
+  <section class="acilis">
+    <div class="kap acilis-ic">
+      <div class="metin">
+        <p class="ust-baslik">İstanbul’da araç kiralama</p>
+        <h1>Aracınızı seçin, biz getirelim.</h1>
+        <p class="giris">
+          Bahçelievler’deki ofisimizden teslim alın veya İstanbul’un dilediğiniz noktasına teslimat
+          isteyin.
+        </p>
+        <div class="eylemler">
+          <a class="dugme dugme-turuncu" href="/araclarimiz/">Araçları incele</a>
+          <a class="dugme dugme-cizgi" href={genelWhatsapp}>WhatsApp’tan yaz</a>
+        </div>
+      </div>
+      <div class="arac">
+        {
+          acilis ? (
+            <Picture
+              src={acilis}
+              formats={['avif', 'webp']}
+              fallbackFormat="webp"
+              widths={[480, 800, 1200, 1800]}
+              sizes="(min-width: 64rem) 56vw, 100vw"
+              alt="Renault Mégane 4 Sedan, ön çapraz görünüm"
+              priority
+            />
+          ) : (
+            <div class="yer-tutucu" data-yer-tutucu="acilis-renault-megane-4-sedan">
+              <span>Renault Mégane 4 Sedan</span>
+              <small>Fotoğraf eklenecek</small>
+            </div>
+          )
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="bolum kap" aria-labelledby="secenekler">
+    <div class="bolum-ust">
+      <h2 id="secenekler">Araç seçenekleri</h2>
+      <a href="/araclarimiz/">Tüm araçları gör</a>
+    </div>
+    <ul class="arac-listesi" role="list">
+      {secilenler.map((arac) => <AracKarti arac={arac} />)}
+    </ul>
+  </section>
+
+  <IletisimSeridi />
+</Sayfa>
+
+<style>
+  .acilis {
+    overflow: clip;
+    background: #000;
+    color: var(--beyaz);
+    --odak: var(--beyaz);
+  }
+
+  .acilis-ic {
+    display: grid;
+    gap: 2rem;
+    padding-block: 2.5rem;
+  }
+
+  .ust-baslik {
+    font-weight: 600;
+    font-size: 1.125rem;
+    margin-bottom: 0.875rem;
+  }
+
+  .giris {
+    margin-top: 1.25rem;
+    max-width: 44ch;
+    font-size: 1.125rem;
+  }
+
+  .eylemler {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+  }
+
+  /* Aracın arkasındaki ve altındaki stüdyo ışığı. */
+  .arac {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .arac::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: -12% -10% -16%;
+    background:
+      radial-gradient(50% 26% at 50% 76%, #6a6a6a, #2f2f2f 60%, transparent),
+      radial-gradient(closest-side, #4a4a4a, transparent);
+  }
+
+  .arac :global(img) {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+
+  .yer-tutucu {
+    aspect-ratio: 16 / 9;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    padding: 1.25rem;
+    border: 1px solid #5c5c5c;
+    background: #0a0a0a;
+  }
+
+  .yer-tutucu span {
+    font: 800 clamp(1.75rem, 1rem + 2.6vw, 3.25rem) / 1 var(--baslik);
+    color: #8a8a8a;
+    max-width: 10ch;
+  }
+
+  .yer-tutucu small {
+    font-size: 0.9375rem;
+    color: #bdbdbd;
+  }
+
+  .bolum-ust {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem 2rem;
+    margin-bottom: 2rem;
+  }
+
+  .bolum-ust a {
+    font-weight: 700;
+    padding-block: 0.5rem;
+  }
+
+  @media (min-width: 64rem) {
+    .acilis-ic {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      align-items: center;
+      gap: 3rem;
+      min-height: min(40rem, calc(100svh - var(--ust-yukseklik)));
+      padding-block: 3rem;
+    }
+
+    .yer-tutucu {
+      padding: 2rem;
+    }
+  }
+</style>

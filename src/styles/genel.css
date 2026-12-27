@@ -1,0 +1,198 @@
+/* Archivo, SIL Open Font License 1.1 (public/fonts/OFL.txt) */
+@font-face {
+  font-family: 'Archivo Metin';
+  src: url('/fonts/archivo-metin-latin.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Archivo Metin';
+  src: url('/fonts/archivo-metin-latin-ext.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+  unicode-range: U+011E-011F, U+0130, U+015E-015F;
+}
+@font-face {
+  font-family: 'Archivo Baslik';
+  src: url('/fonts/archivo-baslik-latin.woff2') format('woff2');
+  font-weight: 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Archivo Baslik';
+  src: url('/fonts/archivo-baslik-latin-ext.woff2') format('woff2');
+  font-weight: 800;
+  font-display: swap;
+  unicode-range: U+011E-011F, U+0130, U+015E-015F;
+}
+
+:root {
+  --siyah: #000;
+  --siyah-acik: #333;
+  --beyaz: #fff;
+  --gri: #f0f0f0;
+  --cizgi: #d9d9d9;
+  --metin-ikincil: #595959;
+  --turuncu: #ff7a00;
+  --turuncu-koyu: #f06a00;
+
+  --metin: 'Archivo Metin', system-ui, sans-serif;
+  --baslik: 'Archivo Baslik', 'Archivo Metin', system-ui, sans-serif;
+
+  --kenar: clamp(1.25rem, 4vw, 3rem);
+  --ust-yukseklik: 4.5rem;
+  --odak: var(--siyah);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: calc(var(--ust-yukseklik) + 1rem);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--beyaz);
+  color: var(--siyah);
+  font: 400 1.0625rem/1.6 var(--metin);
+}
+
+main {
+  flex: 1;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1,
+h2 {
+  font-family: var(--baslik);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.125rem, 1.3rem + 3.4vw, 4rem);
+}
+
+h2 {
+  font-size: clamp(1.625rem, 1.3rem + 1.4vw, 2.375rem);
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 3px solid var(--odak);
+  outline-offset: 3px;
+}
+
+.kap {
+  width: 100%;
+  max-width: 84rem;
+  margin-inline: auto;
+  padding-inline: var(--kenar);
+}
+
+.bolum {
+  padding-block: clamp(3.5rem, 2.5rem + 4vw, 6rem);
+}
+
+.dugme {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0.5rem 1.5rem;
+  border: 2px solid transparent;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+
+@media (max-width: 39.99rem) {
+  .dugme {
+    padding-inline: 0.875rem;
+  }
+}
+
+.dugme-turuncu {
+  background: var(--turuncu);
+  color: var(--siyah);
+}
+
+.dugme-turuncu:hover {
+  background: var(--turuncu-koyu);
+}
+
+.dugme-siyah {
+  background: var(--siyah);
+  color: var(--beyaz);
+}
+
+.dugme-siyah:hover {
+  background: var(--siyah-acik);
+}
+
+.dugme-cizgi {
+  border-color: currentColor;
+}
+
+.dugme-cizgi:hover {
+  background: var(--beyaz);
+  border-color: var(--beyaz);
+  color: var(--siyah);
+}
+
+.arac-listesi {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 3rem 1.5rem;
+}
+
+@media (min-width: 40rem) {
+  .arac-listesi {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .arac-listesi {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.gorsel-notu {
+  margin-top: 2.5rem;
+  color: var(--metin-ikincil);
+}
+
+@media (forced-colors: active) {
+  .menu a[aria-current],
+  .secenek input:checked + span {
+    outline: 2px solid Highlight;
+  }
+}
