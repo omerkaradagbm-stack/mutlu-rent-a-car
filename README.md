@@ -29,23 +29,28 @@ npm run preview   # derlenen siteyi yerelde açar
 
 ## Araç fotoğrafları
 
-Fotoğrafları aşağıdaki adlarla `src/assets/araclar/` klasörüne koyun. JPG, PNG, WebP veya AVIF olabilir. Derleme sırasında boyutlandırılıp sıkıştırılır. Dosya yoksa kartta model adını taşıyan bir yer tutucu görünür.
+Fotoğraflar `src/assets/araclar/` klasöründedir. Değiştirmek için aynı adla yeni dosya koyun. JPG, PNG, WebP veya AVIF olabilir, derleme sırasında boyutlandırılıp sıkıştırılır. Dosya yoksa kartta model adını taşıyan bir yer tutucu görünür.
 
-| Dosya adı (uzantısız) | Gereken görsel | Durum |
-|---|---|---|
-| `acilis-renault-megane-4-sedan` | Mégane IV Sedan, ön çapraz, koyu zemine uygun şeffaf PNG, en az 1600 px geniş | Eksik |
-| `renault-clio-5` | 5. nesil hatchback | Eksik |
-| `renault-megane-4-sedan` | Mégane IV Sedan (hatchback değil) | Eksik |
-| `renault-taliant` | Güncel sedan kasa | Eksik |
-| `fiat-egea-sedan` | Güncel sedan kasa | Eksik |
-| `fiat-egea-cross` | Güncel Cross kasa (Sedan değil) | Eksik |
-| `porsche-cayenne-2012` | 2012 model, 958 kasa | Eksik |
-
-Kart görselleri için 3:2 oran, en az 1200 px genişlik, ön çapraz açı, açık nötr fon ve doğal zemin gölgesi kullanın. Aracın tamamı kadrajda kalmalı.
+Kart görselleri 1500×1000 pikseldir ve şeffaf zeminde doğal gölge taşır. Aracın tamamı kadrajda kalmalıdır.
 
 ### Görsel kaynakları
 
-Henüz fotoğraf eklenmedi. Eklenen her fotoğraf için kaynak adresini, fotoğrafçıyı ve ticari kullanım lisansını buraya yazın.
+Tüm fotoğraflar Wikimedia Commons’tan alındı. Lisansları ticari kullanıma izin verir, ancak fotoğrafçının ve lisansın **sitede** belirtilmesini ister. Bu yüzden Araçlarımız sayfasının altındaki “Fotoğraf kaynakları” bölümünü silmeyin. Bilgiler `src/data/araclar.ts` içindeki `fotografKaynaklari` listesinden gelir, fotoğraf değişirse orayı da güncelleyin.
+
+| Dosya | Özgün fotoğraf | Fotoğrafçı | Lisans |
+|---|---|---|---|
+| `renault-clio-5` | [2019 Renault Clio Iconic Front](https://commons.wikimedia.org/wiki/File:2019_Renault_Clio_Iconic_Front.jpg) | Vauxford | CC BY-SA 4.0 |
+| `renault-megane-4-sedan`, `acilis-renault-megane-4-sedan` | [Renault Megane IV Sedan 1X7A5849](https://commons.wikimedia.org/wiki/File:Renault_Megane_IV_Sedan_1X7A5849.jpg) | Alexander Migl | CC BY-SA 4.0 |
+| `renault-taliant` | [2021 Renault Taliant 1.0 Joy](https://commons.wikimedia.org/wiki/File:2021_Renault_Taliant_1.0_Joy_(Turkey)_front_view.png) | Mehmet Akif | CC BY 3.0 |
+| `fiat-egea-sedan` | [Fiat Tipo Sedan Facelift 1X7A0412](https://commons.wikimedia.org/wiki/File:Fiat_Tipo_Sedan_Facelift_Leonberg_2022_1X7A0412.jpg) | Alexander Migl | CC BY-SA 4.0 |
+| `fiat-egea-cross` | [Fiat Tipo Cross 1X7A0340](https://commons.wikimedia.org/wiki/File:Fiat_Tipo_Cross_1X7A0340.jpg) | Alexander Migl | CC BY-SA 4.0 |
+| `porsche-cayenne-2012` | [Porsche Cayenne S (92A), Ekim 2011](https://commons.wikimedia.org/wiki/File:Porsche_Cayenne_S_(92A)_%E2%80%93_Frontansicht,_10._Oktober_2011,_W%C3%BClfrath.jpg) | M 93 | CC BY-SA 3.0 DE |
+
+Yapılan değişiklikler: arka plan kaldırıldı, plakalar ve bayi yazıları boşaltıldı, zemin gölgesi eklendi. Düzenlenmiş görseller özgün lisansıyla paylaşılır.
+
+- Egea, Avrupa’da Fiat Tipo adıyla satılır. Fotoğraflar bu sürüme aittir, kasa aynıdır.
+- Taliant görseli bir YouTube videosundan alınmış karedir. Lisansı Commons sayfasındaki beyana dayanır.
+- Cayenne fotoğrafı 2012 ile aynı kasadaki (958/92A, makyaj öncesi) bir S modelidir.
 
 ## Logo ve yazı tipi
 
@@ -56,6 +61,6 @@ Henüz fotoğraf eklenmedi. Eklenen her fotoğraf için kaynak adresini, fotoğr
 
 ## Yayından önce
 
-- [ ] Yukarıdaki fotoğrafları ekleyin
+- [ ] Fotoğrafları onaylayın veya kendi araçlarınızın fotoğraflarıyla değiştirin
 - [ ] Alan adı belli olunca `astro.config.mjs` dosyasına `site` değerini yazın
 - [ ] `src/data/firma.ts` içinde `yayinda: true` yapın. `false` iken tüm sayfalar `noindex` taşır.

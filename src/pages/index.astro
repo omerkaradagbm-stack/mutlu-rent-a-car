@@ -39,7 +39,8 @@ const secilenler = oneCikanlar.map((id) => {
             <Picture
               src={acilis}
               formats={['avif', 'webp']}
-              widths={[480, 800, 1200, 1600]}
+              fallbackFormat="webp"
+              widths={[480, 800, 1200, 1800]}
               sizes="(min-width: 64rem) 56vw, 100vw"
               alt="Renault Mégane 4 Sedan, ön çapraz görünüm"
               priority
@@ -101,7 +102,7 @@ const secilenler = oneCikanlar.map((id) => {
     margin-top: 1.75rem;
   }
 
-  /* Stüdyo zemini aracın altında başlar, metnin arkasına girmez. */
+  /* Aracın altındaki stüdyo zemini ışığı. */
   .arac {
     position: relative;
     isolation: isolate;
@@ -111,8 +112,8 @@ const secilenler = oneCikanlar.map((id) => {
     content: '';
     position: absolute;
     z-index: -1;
-    inset: 62% -100vw -2.5rem;
-    background: linear-gradient(#242424, #000);
+    inset: 48% -8% -14%;
+    background: radial-gradient(closest-side, #5a5a5a, #2b2b2b 55%, transparent);
   }
 
   .arac :global(img) {
@@ -164,12 +165,6 @@ const secilenler = oneCikanlar.map((id) => {
       gap: 3rem;
       min-height: min(40rem, calc(100svh - var(--ust-yukseklik)));
       padding-block: 3rem;
-    }
-
-    .arac::before {
-      inset-inline-start: 0;
-      inset-block-end: -6rem;
-      mask-image: linear-gradient(to right, transparent, #000 30%);
     }
 
     .yer-tutucu {

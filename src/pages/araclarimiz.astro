@@ -1,6 +1,6 @@
 ---
 import AracKarti from '../components/AracKarti.astro';
-import { araclar } from '../data/araclar';
+import { araclar, fotografKaynaklari } from '../data/araclar';
 import Sayfa from '../layouts/Sayfa.astro';
 
 const filtreler = [
@@ -45,6 +45,23 @@ const filtreler = [
     </ul>
     <p id="bos" class="bos" hidden>Bu yakıt ve vites birlikte yok. Filtreleri temizleyip diğer araçlara bakın.</p>
     <p class="gorsel-notu">Araç görselleri temsilidir.</p>
+
+    <section id="fotograf-kaynaklari" class="kaynaklar" aria-labelledby="kaynaklar-baslik">
+      <h2 id="kaynaklar-baslik">Fotoğraf kaynakları</h2>
+      <p>
+        Arka planlar kaldırıldı, plakalar boşaltıldı, gölge eklendi. Düzenlenmiş sürümler özgün
+        fotoğrafla aynı lisansı taşır.
+      </p>
+      <ul role="list">
+        {
+          fotografKaynaklari.map(({ model, yapan, adres, lisans, lisansAdresi }) => (
+            <li>
+              <a href={adres}>{model}</a>, {yapan}, <a href={lisansAdresi}>{lisans}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
   </div>
 </Sayfa>
 
@@ -186,6 +203,41 @@ const filtreler = [
   .bos {
     padding-block: 2rem;
     font-size: 1.125rem;
+  }
+
+  .kaynaklar {
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--cizgi);
+    color: var(--metin-ikincil);
+    font-size: 0.9375rem;
+  }
+
+  .kaynaklar h2 {
+    font: 700 1rem/1.4 var(--metin);
+    letter-spacing: 0;
+  }
+
+  .kaynaklar p {
+    max-width: 70ch;
+  }
+
+  .kaynaklar ul {
+    list-style: none;
+    margin: 0.75rem 0 0;
+    padding: 0;
+    columns: 22rem 3;
+    column-gap: 1.5rem;
+  }
+
+  .kaynaklar li a {
+    display: inline-block;
+    padding-block: 0.125rem;
+  }
+
+  .kaynaklar li {
+    break-inside: avoid;
+    padding-block: 0.125rem;
   }
 
   .gizli {

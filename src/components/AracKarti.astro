@@ -20,6 +20,7 @@ const gorsel = gorselBul(arac.gorsel);
         <Picture
           src={gorsel}
           formats={['avif', 'webp']}
+          fallbackFormat="webp"
           widths={[360, 540, 800]}
           sizes="(min-width: 64rem) 400px, (min-width: 40rem) 46vw, 92vw"
           alt={`${ad}, ${arac.kasa}, ön çapraz görünüm`}
@@ -56,7 +57,7 @@ const gorsel = gorselBul(arac.gorsel);
 
   .gorsel {
     aspect-ratio: 3 / 2;
-    background: linear-gradient(var(--gri) 68%, var(--gri-zemin) 68%);
+    background: var(--gri);
     margin-bottom: 1.125rem;
   }
 
