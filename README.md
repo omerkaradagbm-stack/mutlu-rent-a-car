@@ -51,7 +51,7 @@ Henüz fotoğraf eklenmedi. Eklenen her fotoğraf için kaynak adresini, fotoğr
 
 - `public/logo/mutlu-rent-a-car-koyu.svg`: açık zemin için siyah
 - `public/logo/mutlu-rent-a-car-acik.svg`: koyu zemin için beyaz
-- “Mutlu” harfleri bu proje için çizildi. “Rent A Car” satırı Archivo’dan uyarlandı.
+- “MUTLU” harfleri bu proje için dik ve büyük harfle çizildi. “RENT A CAR” satırı Archivo’dan uyarlandı.
 - Yazı tipi: [Archivo](https://github.com/Omnibus-Type/Archivo), SIL Open Font License 1.1, ticari kullanıma açık. `public/fonts/` içindeki dosyalar Türkçe karakterleri içerecek şekilde küçültüldü. Lisans metni `public/fonts/OFL.txt`.
 
 ## Yayından önce
