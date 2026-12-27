@@ -99,45 +99,10 @@ export const araclar: Arac[] = [
 export const oneCikanlar = ['clio5-benzin', 'megane4-dizel', 'egea-cross-benzin'];
 
 /**
- * Fotoğrafların zorunlu kaynak bilgisi. Araçlarımız sayfasının altında gösterilir.
+ * Lisansı gereği kaynağı gösterilmesi zorunlu olan fotoğraflar. Araçlarımız sayfasının altında gösterilir.
  * CC BY-SA lisansı fotoğrafçının ve değişikliğin belirtilmesini ister, silmeyin.
  */
 export const fotografKaynaklari = [
-  {
-    model: 'Renault Clio 5',
-    yapan: 'Vauxford',
-    dosya: '2019_Renault_Clio_Iconic_Front.jpg',
-    lisans: 'CC BY-SA 4.0',
-    lisansAdresi: 'https://creativecommons.org/licenses/by-sa/4.0/deed.tr',
-  },
-  {
-    model: 'Renault Mégane 4 Sedan',
-    yapan: 'Alexander Migl',
-    dosya: 'Renault_Megane_IV_Sedan_1X7A5849.jpg',
-    lisans: 'CC BY-SA 4.0',
-    lisansAdresi: 'https://creativecommons.org/licenses/by-sa/4.0/deed.tr',
-  },
-  {
-    model: 'Renault Taliant',
-    yapan: 'Mehmet Akif',
-    dosya: '2021_Renault_Taliant_1.0_Joy_(Turkey)_front_view.png',
-    lisans: 'CC BY 3.0',
-    lisansAdresi: 'https://creativecommons.org/licenses/by/3.0/deed.tr',
-  },
-  {
-    model: 'Fiat Egea Sedan',
-    yapan: 'Alexander Migl',
-    dosya: 'Fiat_Tipo_Sedan_Facelift_Leonberg_2022_1X7A0412.jpg',
-    lisans: 'CC BY-SA 4.0',
-    lisansAdresi: 'https://creativecommons.org/licenses/by-sa/4.0/deed.tr',
-  },
-  {
-    model: 'Fiat Egea Cross',
-    yapan: 'Alexander Migl',
-    dosya: 'Fiat_Tipo_Cross_1X7A0340.jpg',
-    lisans: 'CC BY-SA 4.0',
-    lisansAdresi: 'https://creativecommons.org/licenses/by-sa/4.0/deed.tr',
-  },
   {
     model: 'Porsche Cayenne (2012)',
     yapan: 'M 93',

@@ -35,22 +35,20 @@ Kart görselleri 1500×1000 pikseldir ve şeffaf zeminde doğal gölge taşır. 
 
 ### Görsel kaynakları
 
-Tüm fotoğraflar Wikimedia Commons’tan alındı. Lisansları ticari kullanıma izin verir, ancak fotoğrafçının ve lisansın **sitede** belirtilmesini ister. Bu yüzden Araçlarımız sayfasının altındaki “Fotoğraf kaynakları” bölümünü silmeyin. Bilgiler `src/data/araclar.ts` içindeki `fotografKaynaklari` listesinden gelir, fotoğraf değişirse orayı da güncelleyin.
+| Dosya | Kaynak | Kullanım izni |
+|---|---|---|
+| `renault-clio-5` | Site sahibinin ilettiği fotoğraf | **Doğrulanmadı** |
+| `renault-megane-4-sedan`, `acilis-renault-megane-4-sedan` | Site sahibinin ilettiği fotoğraf | **Doğrulanmadı** |
+| `renault-taliant` | Site sahibinin ilettiği fotoğraf | **Doğrulanmadı** |
+| `fiat-egea-sedan` | Site sahibinin ilettiği fotoğraf | **Doğrulanmadı** |
+| `fiat-egea-cross` | Site sahibinin ilettiği fotoğraf | **Doğrulanmadı** |
+| `porsche-cayenne-2012` | [Porsche Cayenne S (92A), Ekim 2011](https://commons.wikimedia.org/wiki/File:Porsche_Cayenne_S_(92A)_%E2%80%93_Frontansicht,_10._Oktober_2011,_W%C3%BClfrath.jpg), M 93 | CC BY-SA 3.0 DE, ticari kullanıma açık |
 
-| Dosya | Özgün fotoğraf | Fotoğrafçı | Lisans |
-|---|---|---|---|
-| `renault-clio-5` | [2019 Renault Clio Iconic Front](https://commons.wikimedia.org/wiki/File:2019_Renault_Clio_Iconic_Front.jpg) | Vauxford | CC BY-SA 4.0 |
-| `renault-megane-4-sedan`, `acilis-renault-megane-4-sedan` | [Renault Megane IV Sedan 1X7A5849](https://commons.wikimedia.org/wiki/File:Renault_Megane_IV_Sedan_1X7A5849.jpg) | Alexander Migl | CC BY-SA 4.0 |
-| `renault-taliant` | [2021 Renault Taliant 1.0 Joy](https://commons.wikimedia.org/wiki/File:2021_Renault_Taliant_1.0_Joy_(Turkey)_front_view.png) | Mehmet Akif | CC BY 3.0 |
-| `fiat-egea-sedan` | [Fiat Tipo Sedan Facelift 1X7A0412](https://commons.wikimedia.org/wiki/File:Fiat_Tipo_Sedan_Facelift_Leonberg_2022_1X7A0412.jpg) | Alexander Migl | CC BY-SA 4.0 |
-| `fiat-egea-cross` | [Fiat Tipo Cross 1X7A0340](https://commons.wikimedia.org/wiki/File:Fiat_Tipo_Cross_1X7A0340.jpg) | Alexander Migl | CC BY-SA 4.0 |
-| `porsche-cayenne-2012` | [Porsche Cayenne S (92A), Ekim 2011](https://commons.wikimedia.org/wiki/File:Porsche_Cayenne_S_(92A)_%E2%80%93_Frontansicht,_10._Oktober_2011,_W%C3%BClfrath.jpg) | M 93 | CC BY-SA 3.0 DE |
+Site sahibinin ilettiği Renault ve Fiat fotoğrafları üretici tanıtım görsellerine benziyor. Yayından önce ticari kullanım izni alınmalı veya görseller değiştirilmelidir.
 
-Yapılan değişiklikler: arka plan kaldırıldı, plakalar ve bayi yazıları boşaltıldı, zemin gölgesi eklendi. Düzenlenmiş görseller özgün lisansıyla paylaşılır.
+Cayenne fotoğrafının lisansı, fotoğrafçının ve lisansın **sitede** belirtilmesini ister. Bu yüzden Araçlarımız sayfasının altındaki “Fotoğraf kaynakları” bölümünü silmeyin. Bilgi `src/data/araclar.ts` içindeki `fotografKaynaklari` listesinden gelir. Fotoğraf 2012 ile aynı kasadaki (958/92A, makyaj öncesi) bir S modelidir.
 
-- Egea, Avrupa’da Fiat Tipo adıyla satılır. Fotoğraflar bu sürüme aittir, kasa aynıdır.
-- Taliant görseli bir YouTube videosundan alınmış karedir. Lisansı Commons sayfasındaki beyana dayanır.
-- Cayenne fotoğrafı 2012 ile aynı kasadaki (958/92A, makyaj öncesi) bir S modelidir.
+Yapılan değişiklikler: arka plan kaldırıldı, tescil plakaları boşaltıldı, zemin gölgesi eklendi. Mégane’da camdaki turuncu yansıma azaltıldı.
 
 ## Logo ve yazı tipi
 
@@ -61,6 +59,6 @@ Yapılan değişiklikler: arka plan kaldırıldı, plakalar ve bayi yazıları b
 
 ## Yayından önce
 
-- [ ] Fotoğrafları onaylayın veya kendi araçlarınızın fotoğraflarıyla değiştirin
+- [ ] Renault ve Fiat fotoğraflarının ticari kullanım iznini alın veya fotoğrafları değiştirin
 - [ ] Alan adı belli olunca `astro.config.mjs` dosyasına `site` değerini yazın
 - [ ] `src/data/firma.ts` içinde `yayinda: true` yapın. `false` iken tüm sayfalar `noindex` taşır.

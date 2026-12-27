@@ -102,7 +102,7 @@ const secilenler = oneCikanlar.map((id) => {
     margin-top: 1.75rem;
   }
 
-  /* Aracın altındaki stüdyo zemini ışığı. */
+  /* Aracın arkasındaki ve altındaki stüdyo ışığı. */
   .arac {
     position: relative;
     isolation: isolate;
@@ -112,8 +112,10 @@ const secilenler = oneCikanlar.map((id) => {
     content: '';
     position: absolute;
     z-index: -1;
-    inset: 48% -8% -14%;
-    background: radial-gradient(closest-side, #5a5a5a, #2b2b2b 55%, transparent);
+    inset: -12% -10% -16%;
+    background:
+      radial-gradient(50% 26% at 50% 76%, #6a6a6a, #2f2f2f 60%, transparent),
+      radial-gradient(closest-side, #4a4a4a, transparent);
   }
 
   .arac :global(img) {
